@@ -151,6 +151,27 @@ svg {
     color: map.get(sol.$accents, slr-magenta);
 }
 
+.tags {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: lay.$padding_s lay.$margin_m;
+    margin: lay.$margin_m auto;
+
+    a {
+        overflow-wrap: anywhere;
+        line-height: 1.75;
+    }
+
+    a[aria-current] {
+        color: sol.$base02;
+        font-weight: bold;
+        text-decoration-color: map.get(sol.$accents, slr-magenta);
+        text-decoration-thickness: 3px;
+        text-underline-offset: 0.3em;
+    }
+}
+
 .post-container {
     display:flex;
     justify-content: left;

@@ -4,6 +4,7 @@ import Container from '../../components/container'
 import PostBody from '../../components/post-body'
 import Header from '../../components/header'
 import PostHeader from '../../components/post-header'
+import Tags from '../../components/tags'
 import Layout from '../../components/layout'
 import { getPostBySlug, getAllPosts } from '../../lib/api'
 import PostTitle from '../../components/post-title'
@@ -42,6 +43,7 @@ const Post = ({ post }: Props) => {
                 date={post.date}
                 author={post.author}
               />
+              <Tags tags={post.tags} />
               <PostBody content={post.content} />
             </article>
           </>
@@ -63,6 +65,7 @@ export async function getStaticProps({ params }: Params) {
   const post = getPostBySlug(params.slug, [
     'title',
     'date',
+    'tags',
     'slug',
     'author',
     'content',
